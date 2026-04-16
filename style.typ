@@ -1,4 +1,6 @@
 #import "elements.typ": *
+#import "@preview/bidi-flow:0.1.1": *
+
 #let smartbreak = (thresh: 30%, it) => {
   block(breakable: false, height: thresh)
   v(-thresh, weak: true)
@@ -13,9 +15,10 @@
   )
 }
 
-#import "@preview/bidi-flow:0.1.1": *
 
 
+#let _INDENT = 1.8em
+#let _LI_INDENT = 1em
 #let style = body => {
   let fonts = (
     ..("David CLM", "Libertinus Math").map(f => (name: f, covers: regex("\p{Hebrew}"))),
@@ -33,7 +36,8 @@
     set align(center)
     it.body
   })
-
+  // set list(indent: _LI_INDENT)
+  // set enum(indent: _LI_INDENT)
   set table(stroke: none)
   show math.equation: set block(above: 1.25em, below: 1.25em)
   set math.equation(numbering: "(1)")
