@@ -1,0 +1,11 @@
+[package]
+name = "TeXstyle"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Rotem Semah"]
+license = "Unlicense"
+description = "Homework-oriented Hebrew/English article styling and utility elements."
+compiler = "0.14.0"
+keywords = ["homework", "article", "hebrew"]
+categories = ["layout", "text", "components"]
+exclude = ["examples/*"]
