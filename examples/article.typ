@@ -1,4 +1,4 @@
-#import "style.typ": *
+#import "../style.typ": *
 #import "@preview/mitex:0.2.6": *
 #show: article
 #maketitle(date: "today", author: "Some Author")[Title]

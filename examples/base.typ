@@ -1,7 +1,7 @@
-#import "style.typ": *
+#import "../lib.typ": *
 #show: style
-#maketitle(date: "today")[Title]
-
+// #maketitle(date: "today")[Title]
+#title[Title]
 #set heading(numbering: "1.1 ")
 
 = Heading one
@@ -31,4 +31,8 @@ The second equation is numbered and therefore can be referenced. @eq1
 
 #lorem(40)
 
+= New Page
+= חלק בעברית
 
+#hl[אם אין שום דרך להשיג אז ככה עושים.
+  $ f(x) $ וכו ][למשל, ]

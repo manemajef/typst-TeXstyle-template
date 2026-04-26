@@ -17,8 +17,11 @@
 
 
 
-#let _INDENT = 1.8em
+#let _INDENT = 1.2em
 #let _LI_INDENT = 1em
+#let _PAR_SPACING = 1.1em
+#let _LEADING = .55em
+
 #let style = body => {
   let fonts = (
     ..("David CLM", "Libertinus Math").map(f => (name: f, covers: regex("\p{Hebrew}"))),
@@ -26,18 +29,20 @@
   )
 
   set page(margin: 1in, numbering: "1")
-  set par(justify: true, leading: .55em)
+  set par(justify: true, leading: _LEADING)
   set text(font: fonts)
   show raw: set text(font: "New Computer Modern Mono")
   show heading: set block(above: 1.4em, below: 1em)
   show heading.where(level: 1): it => smartbreak(thresh: 20%, it)
   show heading.where(level: 2): it => smartbreak(thresh: 10%, it)
-  show title: it => block(below: 2em, width: 100%, {
+  show title: it => block(below: 3em, width: 100%, {
+    set text(weight: "regular")
     set align(center)
     it.body
   })
-  // set list(indent: _LI_INDENT)
-  // set enum(indent: _LI_INDENT)
+
+  set list(indent: _LI_INDENT)
+  set enum(indent: _LI_INDENT)
   set table(stroke: none)
   show math.equation: set block(above: 1.25em, below: 1.25em)
   set math.equation(numbering: "(1)")

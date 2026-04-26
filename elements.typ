@@ -1,4 +1,5 @@
 #import "@preview/datify:1.0.1": *
+#import "@preview/bidi-flow:0.1.1": *
 
 #let _resolve-date = (date, pattern: auto) => context {
   if type(date) == none { return none }
@@ -85,3 +86,20 @@
     block(inset: .5em, width: 100%, [hey])
   },
 )
+
+#let qc = counter("qc")
+#qc.step()
+
+#let q = (label: none, numbering: "א. ", ..body) => {
+  qc.step()
+  strong({ if label != none { label } else { "" } + context qc.display() })
+  enum(numbering: numbering, ..body.pos())
+}
+
+
+#let hl = (label: none, numbering: "א. ", ..body) => {
+  set text(lang: "he")
+  // qc.step()
+  // strong({ if label != none { label } else { "" } + context qc.display() })
+  enum(numbering: "א. ", tight: false, ..body.pos())
+}
