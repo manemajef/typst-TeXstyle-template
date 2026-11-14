@@ -29,10 +29,14 @@ $<eq1>
 
 The second equation is numbered and therefore can be referenced. @eq1
 
+
 #lorem(40)
 
 = New Page
 = חלק בעברית
 
-#hl[אם אין שום דרך להשיג אז ככה עושים.
-  $ f(x) $ וכו ][למשל, ]
+
+חלק גדול ממה שאנחנו מנסים לבנות פה, זה *בעיה* אמיתית. $x$ וכו. נקח את xyz או
+
+
+

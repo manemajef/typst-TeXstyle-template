@@ -1,10 +1,22 @@
-#import "../style.typ": *
+// #import "../style.typ": *
 #import "@preview/mitex:0.2.6": *
+#import "/lib.typ": *
+
 #show: article
 #maketitle(date: "today", author: "Some Author")[Title]
+#set text(costs: (hyphenation: 50%))
+#set par(
+  justify: true,
+  justification-limits: (
+    spacing: (
+      min: 47%,  
+      max: 150%
+    )
+  )
+)
 
 
-= Heading one
+= Heading
 #lorem(16)
 
 #lorem(29)
@@ -27,12 +39,4 @@ $
   g(x) = integral_0^1 f(x) " "d\x
 $<eq1>
 
-The second equation is numbered and therefore can be referenced. @eq1
-
-#lorem(40)
-
-
-= Hey
-#mitex(`\frac{x}{g}`)
-
-
+The second equation is numbered and therefore can be referenced. @eq1 

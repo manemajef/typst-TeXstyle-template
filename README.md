@@ -2,12 +2,15 @@
 
 Local Typst package for homework and other assays documents. As the name suggests, it applies $\text{LaTeX}$ like style, but with some more modern defaults. for a more direct approximation of $\text{LaTeX}$, use `#show: article` instead of `#show: style`. 
 
+## Road Map
+- [ ] add footer/header support and style 
+- [ ] refine `maketitle` to better match `TeX` style. 
+
 ## Hebrew / Arabic compatibility 
 The template uses the package [bidi-flow](https://typst.app/universe/package/bidi-flow/) that makes text align according to it's language, meaning that arabic and hebrew are aligned RTL. to cancel this behaviour-simply use `#set text(dir: ltr)` or `rtl`. 
 
 Additionaly, since the typst web-app uses $\text{New Computer Modern}$ font, the template expliclty sets a more decent hebrew font then the one that comes with NewComputerModern. 
-## Current scope
-This is intended to be installed only as a local Typst package on this machine.
+
 
 ## Install
 
@@ -41,3 +44,29 @@ Copy this directory to:
 - `bottomrule`
 - `addline`
 - `smartbreak`
+- `md`, `cmarker`
+
+## Markdown
+
+`md` wraps [cmarker](https://typst.app/universe/package/cmarker) (v0.1.8, the latest that runs on Typst 0.14). It has LaTeX math via mitex and headings that nest automatically.
+
+```typst
+#import "@local/TeXstyle:0.1.0": *
+
+// Once per document, so image paths in the Markdown resolve next to *your* file:
+#let md = md.with(image: (p, ..a) => image(p, ..a))
+
+= Chapter
+#md(read("notes.md"))          // `#` -> `==` because we're inside `=`
+#md("Inline *markdown* and $\alpha^2$")
+#md(```md
+## from a raw block
+```)
+
+#let (meta, body) = md(read("post.md"), with-metadata: true, metadata-block: "frontmatter-yaml")
+```
+
+- `h1-level: auto` (default) puts Markdown `#` one level below the last heading before the call (headings from earlier `md` calls are ignored). Pass an integer to fix it.
+- `math: mitex` (default). Pass `none` to keep `$...$` as plain text.
+- Any other `cmarker.render` / `render-with-metadata` argument is passed through (`html`, `scope`, `label-prefix`, `smart-punctuation`, ...).
+- Why the `image` line: Typst 0.14 resolves image paths relative to the file that *calls* `image`, so a package can't do it for you. Use a named first parameter (`p`), not just `..a`.
