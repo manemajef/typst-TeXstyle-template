@@ -67,6 +67,9 @@ Copy this directory to:
 ```
 
 - `h1-level: auto` (default) puts Markdown `#` one level below the last heading before the call (headings from earlier `md` calls are ignored). Pass an integer to fix it.
+- Front matter: with `with-metadata: false` (default) a leading YAML block is stripped, so it never shows in the output. With `with-metadata: true`, `metadata-block` defaults to `"frontmatter-yaml"`.
+- `title: false` drops a leading `# Title` and everything up to the next heading (byline, `---`), when the title is set in Typst.
+- `rules: false` drops thematic breaks (`---`, `***`, `___`).
 - `math: mitex` (default). Pass `none` to keep `$...$` as plain text.
 - Any other `cmarker.render` / `render-with-metadata` argument is passed through (`html`, `scope`, `label-prefix`, `smart-punctuation`, ...).
 - Why the `image` line: Typst 0.14 resolves image paths relative to the file that *calls* `image`, so a package can't do it for you. Use a named first parameter (`p`), not just `..a`.

@@ -5,6 +5,27 @@
 #import "@preview/cmarker:0.1.8"
 #import "@preview/mitex:0.2.7": mitex
 
+// A leading `---` ... `---` YAML block.
+#let _frontmatter-re = regex("\\A\\s*---[ \\t]*\\r?\\n(?s:.*?)\\r?\\n---[ \\t]*(?:\\r?\\n|\\z)")
+#let _strip-frontmatter(s) = s.replace(_frontmatter-re, "", count: 1)
+
+// Drop a leading H1 and what follows it, up to the next heading.
+#let _strip-title(s) = {
+  let s = s.trim(at: start)
+  if s.match(regex("\\A#[ \\t]")) == none { return s }
+  let nl = s.position("\n")
+  if nl == none { return "" }
+  let rest = s.slice(nl + 1)
+  let m = rest.match(regex("(?m)^#{1,6}[ \\t]"))
+  if m == none { "" } else { rest.slice(m.start) }
+}
+
+// Thematic breaks: 3+ of the same `-`, `*` or `_`, optionally spaced.
+#let _strip-rules(s) = s.replace(
+  regex("(?m)^[ \\t]{0,3}(?:(?:-[ \\t]*){3,}|(?:\\*[ \\t]*){3,}|(?:_[ \\t]*){3,})\\r?$"),
+  "",
+)
+
 /// Render Markdown (a string, a raw block, or bytes) as Typst content.
 ///
 /// - source: `read("file.md")`, a string, or a ```` ```md ...``` ```` raw block.
@@ -20,6 +41,14 @@
 ///   section: inside a `==` section, `#` becomes `===`.
 /// - math: LaTeX math callback; defaults to mitex. `none` keeps `$...$` as text.
 /// - with-metadata: use `render-with-metadata` and return `(meta, body)`.
+///   Reads YAML front matter by default (`metadata-block: "frontmatter-yaml"`).
+///   When false, a leading YAML front matter block is stripped, so it never
+///   shows up in the output.
+/// - title: `false` drops a leading `# Title` line and everything after it up
+///   to the next heading (byline, `---`), for when the title is set in Typst.
+/// - rules: `false` drops thematic breaks (`---`, `***`, `___` lines). Note: a
+///   `---` right under a text line is a setext heading in Markdown and is
+///   dropped too.
 /// - ..args: any other `cmarker.render` / `render-with-metadata` argument
 ///   (`smart-punctuation`, `html`, `label-prefix`, `heading-labels`,
 ///   `scope`, `metadata-block`, `show-source`, ...).
@@ -29,10 +58,22 @@
   h1-level: auto,
   math: mitex,
   with-metadata: false,
+  title: true,
+  rules: true,
   scope: (:),
   ..args,
 ) = {
   if type(source) == bytes { source = str(source) }
+  if type(source) == content and source.func() == raw { source = source.text }
+
+  if not with-metadata {
+    source = _strip-frontmatter(source)
+  }
+  if not title { source = _strip-title(_strip-frontmatter(source)) }
+  if not rules { source = _strip-rules(source) }
+  if with-metadata and "metadata-block" not in args.named() {
+    args = arguments(..args, metadata-block: "frontmatter-yaml")
+  }
 
   // The user's closure goes into the scope untouched: re-wrapping it here
   // would make the path resolve relative to this package.

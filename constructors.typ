@@ -1,4 +1,4 @@
-#let ENUM_PAR_SPACE = 1em
+#let ENUM_PAR_SPACE = 1.3em
 #let ENUM_INDENT = 0em
 
 
@@ -9,8 +9,8 @@
   set par(spacing: ENUM_PAR_SPACE)
   enum(numbering: "א. ", indent: ENUM_INDENT, ..body.pos())
 }
-#let anum = (..body) => {
-  set par(spacing: ENUM_PAR_SPACE)
+#let anum = (..body, spacing: ENUM_PAR_SPACE) => {
+  set par(spacing: spacing)
   enum(numbering: "a. ", indent: ENUM_INDENT, ..body.pos())
 }
 
